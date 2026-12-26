@@ -1,0 +1,133 @@
+{
+  "entity": {
+    "sensor": {
+      "cache_path": {
+        "name": "Pfad des Bild-Zwischenspeichers"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit Immich Picture verbinden",
+        "description": "Gib die Adresse deines Immich-Servers und den API-Schlüssel ein. Einen API-Schlüssel erstellst du in Immich unter Kontoeinstellungen → API-Schlüssel.",
+        "data": {
+          "host": "Immich-URL",
+          "api_key": "API-Schlüssel"
+        },
+        "data_description": {
+          "host": "Vollständige URL einschließlich Port, z. B. http://192.168.1.100:2283",
+          "api_key": "Dein Immich-API-Schlüssel (wird geheim gehalten)"
+        }
+      },
+      "endpoint": {
+        "title": "API-Endpunkt wählen",
+        "description": "Wähle, über welchen Immich-API-Endpunkt die Diashow die Fotos abruft.",
+        "data": {
+          "api_endpoint": "Endpunkt"
+        }
+      },
+      "random_params": {
+        "title": "Zufällige Medien – Optionen",
+        "description": "Lege fest, wie viele zufällige Fotos bei jeder Aktualisierung geladen werden. Optional kannst du die Ergebnisse mit einem JSON-Objekt filtern (z. B. nach Person). Beispiel: {example}\n\n[API-Dokumentation]({docs_url})",
+        "data": {
+          "asset_count": "Anzahl der Medien",
+          "random_query": "Filter (JSON, optional)"
+        }
+      },
+      "all_params": {
+        "title": "Alle Medien – Optionen",
+        "description": "Lege fest, wie viele Medien geladen werden und in welcher Reihenfolge.",
+        "data": {
+          "asset_count": "Anzahl der Medien",
+          "order": "Sortierung"
+        }
+      },
+      "album_params": {
+        "title": "Medien eines Albums – Optionen",
+        "description": "Wähle das Album, das als Fotoquelle dienen soll.",
+        "data": {
+          "album_id": "Album",
+          "asset_count": "Anzahl der Medien"
+        }
+      },
+      "favorites_params": {
+        "title": "Favoriten – Optionen",
+        "description": "Lege fest, wie viele Lieblingsfotos bei jeder Aktualisierung geladen werden.",
+        "data": {
+          "asset_count": "Anzahl der Medien"
+        }
+      },
+      "search_params": {
+        "title": "Metadatensuche – Optionen",
+        "description": "Gib ein JSON-Objekt mit Feldern der Immich-Metadatensuche an. Beispiel: {example}\n\n[API-Dokumentation]({docs_url})",
+        "data": {
+          "asset_count": "Anzahl der Ergebnisse",
+          "search_query": "Suchanfrage (JSON)"
+        }
+      },
+      "memories_params": {
+        "title": "Erinnerungen – Optionen",
+        "description": "Lege fest, wie viele Erinnerungen bei jeder Aktualisierung geladen werden. Eine Erinnerung kann mehrere Medien enthalten. Mit „Für Datum“ werden nur Erinnerungen eines bestimmten Datums geladen (ISO 8601, z. B. 2024-06-15T00:00:00Z).",
+        "data": {
+          "asset_count": "Anzahl der Erinnerungen",
+          "order": "Sortierung",
+          "type": "Art der Erinnerung",
+          "for": "Für Datum (ISO 8601, optional)",
+          "isSaved": "Nur gespeicherte Erinnerungen",
+          "isTrashed": "Erinnerungen aus dem Papierkorb einbeziehen"
+        }
+      },
+      "intervals": {
+        "title": "Zeitablauf",
+        "description": "Lege fest, wie oft das angezeigte Foto wechselt und wie oft neue Fotos von Immich abgerufen werden.",
+        "data": {
+          "rotation_interval": "Intervall für den Fotowechsel (Sekunden)",
+          "scan_interval": "Intervall für die API-Abfrage (Sekunden)"
+        }
+      },
+      "layout": {
+        "title": "Ausrichtung der Karte",
+        "description": "Gib an, welche Ausrichtung die Dashboard-Karte hat. Fotos, die dazu passen, werden unverändert gezeigt. Fotos der anderen Ausrichtung können paarweise zu einem Bild kombiniert (Hochformat nebeneinander, Querformat übereinander), unverändert gezeigt oder ganz übersprungen werden.",
+        "data": {
+          "orientation": "Ausrichtung der Karte",
+          "mismatch_handling": "Fotos der anderen Ausrichtung"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zu Immich nicht möglich. Prüfe die URL und ob Immich erreichbar ist.",
+      "invalid_auth": "Ungültiger API-Schlüssel. Bitte prüfe deinen Immich-API-Schlüssel.",
+      "cannot_fetch_albums": "Die Alben konnten nicht aus Immich geladen werden. Das Feld ist leer geblieben; du kannst eine Album-ID von Hand eingeben.",
+      "invalid_json": "Muss ein gültiges JSON-Objekt sein, z. B. {\"city\": \"Paris\"}",
+      "invalid_datetime": "Muss ein gültiger Zeitpunkt nach ISO 8601 sein, z. B. 2024-06-15T00:00:00Z"
+    },
+    "abort": {
+      "already_configured": "Diese Immich-Picture-Instanz ist bereits konfiguriert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen für Immich Picture",
+        "data": {
+          "rotation_interval": "Intervall für den Fotowechsel (Sekunden)",
+          "scan_interval": "Intervall für die API-Abfrage (Sekunden)",
+          "asset_count": "Anzahl der zu ladenden Medien",
+          "crossfade_enabled": "Überblenden aktivieren",
+          "crossfade_duration": "Dauer der Überblendung (Sekunden)",
+          "api_params": "Filter (JSON)",
+          "orientation": "Ausrichtung der Karte",
+          "mismatch_handling": "Fotos der anderen Ausrichtung"
+        },
+        "data_description": {
+          "crossfade_enabled": "Blendet ein Foto in das nächste über, statt hart zu wechseln. Die Überblendung entsteht, während das Dashboard das Bild aktualisiert. Wie flüssig sie wirkt, hängt daher davon ab, wie oft das Anzeigegerät das Bild abruft.",
+          "crossfade_duration": "Wie lange die Überblendung dauert. Höchstens so lange wie das Intervall für den Fotowechsel.",
+          "api_params": "JSON-Objekt, das mit jeder API-Anfrage gesendet wird. Die verfügbaren Felder stehen in der [API-Dokumentation]({docs_url}).",
+          "orientation": "Die Ausrichtung der Dashboard-Karte, in der die Diashow gezeigt wird.",
+          "mismatch_handling": "Was mit Fotos geschieht, die nicht zur Ausrichtung der Karte passen: zwei zu einem Bild kombinieren (Hochformat nebeneinander, Querformat übereinander), unverändert zeigen oder überspringen."
+        }
+      }
+    }
+  }
+}
